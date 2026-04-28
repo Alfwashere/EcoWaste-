@@ -23,7 +23,19 @@
         box-shadow: 0 8px 20px rgba(0,0,0,0.2);
         text-align: center;
     ">
-
+    {% if messages %}
+        {% for message in messages %}
+            <div style="
+                padding: 10px;
+                margin-bottom: 10px;
+                border-radius: 6px;
+                color: #333;
+                background-color: {% if message.tags == 'error' %}#f8d7da{% else %}#d1fae5{% endif %};
+            ">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
         <h1 style="color: #065f46; margin-bottom: 10px;">
             🌿 Create Account
         </h1>

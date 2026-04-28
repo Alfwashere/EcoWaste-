@@ -17,25 +17,56 @@ def login(request):
         user = authenticate(request, username=username, password=password)
 
         if user is not None:
-            auth_login(request, user)   
-
-            if user.role == 'worker':
+            auth_login(request, user)
+            role = user.role.strip().lower()
+            # ✅ Redirect based on DB role ONLY
+            if role == 'worker':
                 return redirect('worker_dashboard')
-            elif user.role == 'citizen':
+            elif role == 'citizen':
                 return redirect('citizen_dashboard')
-            elif user.role == 'admin':
+            elif role == 'admin':
                 return redirect('admin_dashboard')
+
         else:
-            return render(request,'core/login.html', {'error': 'Invalid credentials'})
+            return render(request,'core/login.html', {
+                'error': 'Invalid username or password'
+            })
 
     return render(request,'core/login.html')
+
 @login_required
 def worker_dashboard(request):
-    return render(request,'core/worker_dashboard.html')
+    requests = PickupRequest.objects.filter(status='pending')
+    return render(request, 'core/worker_dashboard.html', {
+        'requests': requests
+    })
+
+from .models import PickupRequest
+from django.contrib.auth.decorators import login_required
 
 @login_required
 def citizen_dashboard(request):
-    return render(request,'core/citizen_dashboard.html')
+    if request.method == 'POST':
+        waste_type = request.POST.get('waste_type')
+        date = request.POST.get('date')
+        time_slot = request.POST.get('time_slot')
+        location = request.POST.get('location')
+
+        PickupRequest.objects.create(
+            user=request.user,
+            waste_type=waste_type,
+            date=date,
+            time_slot=time_slot,
+            location=location
+        )
+
+        return redirect('citizen_dashboard')
+
+    recent_request = PickupRequest.objects.filter(user=request.user).last()
+
+    return render(request, 'core/citizen_dashboard.html', {
+        'recent_request': recent_request
+    })
 
 @login_required
 def admin_dashboard(request):
@@ -44,15 +75,30 @@ def admin_dashboard(request):
         'workers': workers,
         'active_workers': workers.count()
     })
+from django.contrib import messages
 
 def signup(request):
     if request.method == 'POST':
         username = request.POST.get('username')
         password = request.POST.get('password')
-        role= request.POST.get('role')
-        User.objects.create_user(username=username, password=password, role=role)
+        role = request.POST.get('role')
+
+        # 🔍 Check duplicate username
+        if User.objects.filter(username=username).exists():
+            messages.error(request, "Username already taken!")
+            return redirect('signup')
+
+        # ✅ Create user
+        User.objects.create_user(
+            username=username,
+            password=password,
+            role=role
+        )
+
+        messages.success(request, "Account created successfully!")
         return redirect('login')
-    return render(request,'core/registe.html')
+
+    return render(request, 'core/registe.html')
 
 from django.contrib import messages
 
@@ -76,4 +122,9 @@ def add_worker(request):
 
         messages.success(request, "Worker added successfully!")
         return redirect('admin_dashboard')
+
+def request_pickup(request):
+    if request.method == 'POST':
+        messages.success(request, "Pickup request submitted successfully!")
+        return redirect('citizen_dashboard')
     

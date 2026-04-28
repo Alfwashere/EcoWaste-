@@ -42,8 +42,10 @@
                     <input type="text" class="form-control" name="location" id="location" placeholder="Enter full address or building name" required>
                 </div>
 
-                <button type="button" class="btn btn-primary" onclick="alert('Mock Submit: Request scheduled!')">Submit Request</button>
-            </form>
+                <button type="submit" class="btn btn-primary">
+                    Submit Request
+                </button>
+                </form>
         </div>
 
         <!-- Recent Request Info -->
@@ -52,16 +54,16 @@
                 <h3 class="card-header"><i class="ph-bold ph-clock-counter-clockwise"></i> Recent Request</h3>
                 <div style="background: var(--color-background); padding: 1rem; border-radius: var(--radius-md);">
                     <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
-                        <strong>Type:</strong> <span>{{ recent_request.type }}</span>
+                        <strong>Type:</strong> <span>{{ recent_request.waste_type }}</span>
                     </div>
                     <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
                         <strong>Date:</strong> <span>{{ recent_request.date }}</span>
                     </div>
                     <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
-                        <strong>Time:</strong> <span>{{ recent_request.time }}</span>
+                        <strong>Time Slot:</strong> <span>{{ recent_request.time_slot }}</span>
                     </div>
-                    <div style="display: flex; justify-content: space-between;">
-                        <strong>Status:</strong> <span class="badge badge-pending">{{ recent_request.status }}</span>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <strong>Status:</strong> <span>{{ recent_request.status }}</span>
                     </div>
                 </div>
             </div>
