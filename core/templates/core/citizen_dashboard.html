@@ -1,0 +1,79 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Citizen Dashboard - EcoWaste{% endblock %}
+
+{% block content %}
+<div style="padding-top: 2rem;">
+    <h2 style="margin-bottom: 1rem;"><i class="ph-bold ph-hand-waving"></i> Hello, Citizen</h2>
+    <p style="color: var(--color-text-muted); margin-bottom: 2rem;">Schedule a new waste pickup easily.</p>
+
+    <div class="dashboard-grid">
+        <!-- Request Form -->
+        <div class="card">
+            <h3 class="card-header"><i class="ph-bold ph-plus-circle"></i> Request Pickup</h3>
+            <form action="" method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label class="form-label">Waste Type</label>
+                    <select class="form-control" name="waste_type">
+                        <option value="organic">Organic</option>
+                        <option value="recyclable">Recyclable</option>
+                        <option value="hazardous">Hazardous</option>
+                        <option value="electronic">E-Waste</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Pickup Date</label>
+                    <input type="date" class="form-control" name="date" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Time Slot</label>
+                    <select class="form-control" name="time_slot">
+                        <option value="morning">Morning (08:00 AM - 12:00 PM)</option>
+                        <option value="afternoon">Afternoon (12:00 PM - 04:00 PM)</option>
+                        <option value="evening">Evening (04:00 PM - 08:00 PM)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Pickup Location</label>
+                    <input type="text" class="form-control" name="location" id="location" placeholder="Enter full address or building name" required>
+                </div>
+
+                <button type="button" class="btn btn-primary" onclick="alert('Mock Submit: Request scheduled!')">Submit Request</button>
+            </form>
+        </div>
+
+        <!-- Recent Request Info -->
+        <div>
+            <div class="card" style="margin-bottom: 2rem;">
+                <h3 class="card-header"><i class="ph-bold ph-clock-counter-clockwise"></i> Recent Request</h3>
+                <div style="background: var(--color-background); padding: 1rem; border-radius: var(--radius-md);">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <strong>Type:</strong> <span>{{ recent_request.type }}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <strong>Date:</strong> <span>{{ recent_request.date }}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <strong>Time:</strong> <span>{{ recent_request.time }}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <strong>Status:</strong> <span class="badge badge-pending">{{ recent_request.status }}</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card" style="background: linear-gradient(135deg, #059669 0%, #10B981 100%); color: white;">
+                <h3 style="margin-bottom: 1rem;"><i class="ph-fill ph-check-circle"></i> Eco Tip</h3>
+                <p>Remember to rinse out your recyclable containers before binning them to avoid contamination!</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+{% endblock %}
