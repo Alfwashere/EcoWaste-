@@ -366,7 +366,6 @@
                     </div>
                    <form id="add-worker-form" class="form-minimal">
                     <input type="text" name="name" placeholder="Full Name" required>
-                    <input type="number" name="age" placeholder="Age" required min="18">
                     <input type="text" name="location" placeholder="Assigned Location" required>
                         <button type="submit">Add Worker</button>
                     </form>
@@ -395,6 +394,28 @@
                     </table>
                 </div>
             </div> <!-- End Appoint Worker View -->
+             <div class="card" style="height: fit-content;">
+            <h3 class="card-header">Assignments</h3>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                {% for req in requests %}
+                <div style="border: 1px solid #E2E8F0; border-radius: var(--radius-md); padding: 1rem; transition: all var(--transition-fast);">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <strong>{{ req.user.username }}</strong>
+                        <span class="badge badge-pending">{{ req.status }}</span>
+                    </div>
+                    <div style="color: var(--color-text-muted); font-size: 0.875rem; margin-bottom: 1rem;">
+                        <span style="display: block; margin-bottom: 0.25rem;"><i class="ph-bold ph-recycle" style="vertical-align: middle;"></i> {{ req.waste_type }} Default</span>
+                        <span style="display: block; margin-bottom: 0.25rem;"><i class="ph-bold ph-map-pin" style="vertical-align: middle;"></i> {{ req.location }}</span>
+                        <span><i class="ph-bold ph-calendar-blank" style="vertical-align: middle;"></i> {{ req.date }}</span>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-primary" style="flex: 1; padding: 0.5rem;" >
+                            <i class="ph-bold ph-check"></i> Collect</button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
         </div> <!-- End Content Body -->
         
         <div id="view-addworker" style="display: none;">

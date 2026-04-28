@@ -1,3 +1,4 @@
+from django import tasks
 from django.shortcuts import render, redirect
 from .models import User
 from django.contrib.auth import authenticate
@@ -71,9 +72,12 @@ def citizen_dashboard(request):
 @login_required
 def admin_dashboard(request):
     workers = User.objects.filter(role='worker')
+    requests = PickupRequest.objects.filter(status='pending')
     return render(request, 'core/admin_dashboard.html', {
         'workers': workers,
+        'requests': requests,
         'active_workers': workers.count()
+        
     })
 from django.contrib import messages
 
