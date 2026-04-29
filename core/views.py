@@ -37,9 +37,9 @@ def login(request):
 
 @login_required
 def worker_dashboard(request):
-    requests = PickupRequest.objects.filter(status='pending')
+    tasks = PickupRequest.objects.filter(status='assigned')
     return render(request, 'core/worker_dashboard.html', {
-        'requests': requests
+        'tasks': tasks
     })
 
 from .models import PickupRequest
@@ -50,14 +50,12 @@ def citizen_dashboard(request):
     if request.method == 'POST':
         waste_type = request.POST.get('waste_type')
         date = request.POST.get('date')
-        time_slot = request.POST.get('time_slot')
         location = request.POST.get('location')
 
         PickupRequest.objects.create(
             user=request.user,
             waste_type=waste_type,
             date=date,
-            time_slot=time_slot,
             location=location
         )
 
@@ -72,12 +70,17 @@ def citizen_dashboard(request):
 @login_required
 def admin_dashboard(request):
     workers = User.objects.filter(role='worker')
-    requests = PickupRequest.objects.filter(status='pending')
+
+    total_requests = PickupRequest.objects.all().count()
+    completed_pickups = PickupRequest.objects.filter(status='collected').count()
+    pending_requests = PickupRequest.objects.filter(status='pending')
+
     return render(request, 'core/admin_dashboard.html', {
         'workers': workers,
-        'requests': requests,
-        'active_workers': workers.count()
-        
+        'requests': pending_requests,
+        'active_workers': workers.count(),
+        'total_requests': total_requests,
+        'completed_pickups': completed_pickups,
     })
 from django.contrib import messages
 
@@ -131,4 +134,15 @@ def request_pickup(request):
     if request.method == 'POST':
         messages.success(request, "Pickup request submitted successfully!")
         return redirect('citizen_dashboard')
+def assign_request(request, request_id):
+    req = PickupRequest.objects.get(id=request_id)
+    req.status = 'assigned'
+    req.save()
+    return redirect('admin_dashboard')
+
+def mark_collected(request, task_id):
+    task = PickupRequest.objects.get(id=task_id)
+    task.status = 'collected'
+    task.save()
+    return redirect('worker_dashboard')
     

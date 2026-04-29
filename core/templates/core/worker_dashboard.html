@@ -31,8 +31,12 @@
                         <span><i class="ph-bold ph-calendar-blank" style="vertical-align: middle;"></i> {{ task.date }}</span>
                     </div>
                     <div style="display: flex; gap: 0.5rem;">
-                        <button class="btn btn-primary" style="flex: 1; padding: 0.5rem;" onclick="alert('Marked as collected!')">
-                            <i class="ph-bold ph-check"></i> Collect
+                        <form method="POST" action="{% url 'mark_collected' task.id %}">
+                            {% csrf_token %}
+                            <button class="btn btn-primary">
+                                ✔ Collect
+                            </button>
+                        </form>
                         </button>
                     </div>
                 </div>
